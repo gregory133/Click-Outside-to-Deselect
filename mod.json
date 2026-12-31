@@ -1,0 +1,17 @@
+{
+	"geode": "6.2.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "gaminggreg.click-outside-to-deselect",
+	"name": "Click Outside to Deselect",
+	"version": "v1.0.0",
+	"developer": "gaminggreg",
+	"description": "Click outside in the editor to deselect.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	}
+}
