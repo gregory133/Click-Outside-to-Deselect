@@ -7,10 +7,10 @@
 		"ios": "2.2091"
 	},
 	"id": "gaminggreg.click-outside-to-deselect",
-	"name": "Click Outside to De-Select",
-	"version": "v1.0.2",
+	"name": "Click Outside to DeSelect",
+	"version": "v1.0.3",
 	"developer": "gaminggreg",
-	"description": "Click outside in the editor to de-select",
+	"description": "Click outside in the editor to deselect",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
