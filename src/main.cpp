@@ -29,6 +29,10 @@ class $modify(MyEditorUI, EditorUI) {
         return obj;
     }
 
+    bool isInPlaytestMode() {
+        auto editor = LevelEditorLayer::get();
+        return editor && editor->m_playbackMode == PlaybackMode::Playing;
+    }
 
     void ccTouchEnded(CCTouch* touch, CCEvent* event) {
 
