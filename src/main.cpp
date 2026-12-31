@@ -6,6 +6,10 @@ using namespace geode::prelude;
 
 class $modify(MyEditorUI, EditorUI) {
 
+    struct Fields {
+        bool m_placedObject = false;
+    };
+
 
     bool init(LevelEditorLayer* editorLayer) {
 
@@ -18,6 +22,13 @@ class $modify(MyEditorUI, EditorUI) {
     void deselectAll() {
         EditorUI::deselectAll();
     }
+
+    GameObject* createObject(int objectID, CCPoint position) {
+        auto obj = EditorUI::createObject(objectID, position);
+        if (obj) m_fields->m_placedObject = true;
+        return obj;
+    }
+
 
     void ccTouchEnded(CCTouch* touch, CCEvent* event) {
 
@@ -38,9 +49,10 @@ class $modify(MyEditorUI, EditorUI) {
             hitNothing = m_editorLayer->objectAtPosition(pos) == nullptr;
         }
 
+        m_fields->m_placedObject = false;
         EditorUI::ccTouchEnded(touch, event);
 
-        if (hitNothing) {
+        if (hitNothing && !m_fields->m_placedObject) {
             deselectAll();
         }
     }
