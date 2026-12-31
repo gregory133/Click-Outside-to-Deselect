@@ -13,5 +13,12 @@
 	"description": "Click outside in the editor to deselect.",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
-	}
+	},
+	"links": {
+		"source": "https://github.com/gregory133/Click-Outside-to-Deselect"
+	},
+	"issues": {
+		"info": "Report any bugs/issues to me through in-game messages to me (IGN: gaminggreg) or through a Discord DM (Discord username: greg133.)"
+	},
+	"tags": ["editor", "utility"]
 }
