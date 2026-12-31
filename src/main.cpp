@@ -17,7 +17,6 @@ class $modify(MyEditorUI, EditorUI) {
 
     void deselectAll() {
         EditorUI::deselectAll();
-        log::info("deselectAll fired");
     }
 
     void ccTouchEnded(CCTouch* touch, CCEvent* event) {
