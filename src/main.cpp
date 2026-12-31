@@ -19,6 +19,11 @@ class $modify(MyEditorUI, EditorUI) {
         EditorUI::deselectAll();
     }
 
+    bool isInPlaytestMode() {
+        auto editor = LevelEditorLayer::get();
+        return editor && editor->m_playbackMode == PlaybackMode::Playing;
+    }
+
     void ccTouchEnded(CCTouch* touch, CCEvent* event) {
 
         int id = touch->getID();
@@ -39,6 +44,8 @@ class $modify(MyEditorUI, EditorUI) {
         }
 
         EditorUI::ccTouchEnded(touch, event);
+
+        if (isInPlaytestMode()) return;
 
         if (hitNothing) {
             deselectAll();
