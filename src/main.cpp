@@ -56,6 +56,8 @@ class $modify(MyEditorUI, EditorUI) {
         m_fields->m_placedObject = false;
         EditorUI::ccTouchEnded(touch, event);
 
+        if (isInPlaytestMode()) return;
+
         if (hitNothing && !m_fields->m_placedObject) {
             deselectAll();
         }
