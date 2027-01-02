@@ -4,12 +4,28 @@
 
 using namespace geode::prelude;
 
+bool placedObject = false;
+
+class $modify(MyLevelEditorLayer, LevelEditorLayer) {
+
+    bool init(GJGameLevel* level, bool p2) {
+        placedObject = false;
+
+        return LevelEditorLayer::init(level, p2);
+    }
+
+    void addSpecial(GameObject* obj) {
+        LevelEditorLayer::addSpecial(obj);
+
+        if (obj) placedObject = true;
+    }
+};
+
 class $modify(MyEditorUI, EditorUI) {
 
     struct Fields {
-        bool m_placedObject = false;
+        
     };
-
 
     bool init(LevelEditorLayer* editorLayer) {
 
@@ -21,12 +37,6 @@ class $modify(MyEditorUI, EditorUI) {
 
     void deselectAll() {
         EditorUI::deselectAll();
-    }
-
-    GameObject* createObject(int objectID, CCPoint position) {
-        auto obj = EditorUI::createObject(objectID, position);
-        if (obj) m_fields->m_placedObject = true;
-        return obj;
     }
 
     bool isInPlaytestMode() {
@@ -53,12 +63,12 @@ class $modify(MyEditorUI, EditorUI) {
             hitNothing = m_editorLayer->objectAtPosition(pos) == nullptr;
         }
 
-        m_fields->m_placedObject = false;
+        placedObject = false;
         EditorUI::ccTouchEnded(touch, event);
 
         if (isInPlaytestMode()) return;
 
-        if (hitNothing && !m_fields->m_placedObject) {
+        if (hitNothing && !placedObject) {
             deselectAll();
         }
     }
