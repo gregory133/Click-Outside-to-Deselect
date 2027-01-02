@@ -8,7 +8,7 @@
 	},
 	"id": "gaminggreg.click-outside-to-deselect",
 	"name": "Click Outside to DeSelect",
-	"version": "v1.0.6",
+	"version": "v1.0.7",
 	"developer": "gaminggreg",
 	"description": "Click outside in the editor to deselect",
 	"dependencies": {

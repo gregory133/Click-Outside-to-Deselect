@@ -23,10 +23,6 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 
 class $modify(MyEditorUI, EditorUI) {
 
-    struct Fields {
-        
-    };
-
     bool init(LevelEditorLayer* editorLayer) {
 
         if (!EditorUI::init(editorLayer))
